@@ -86,12 +86,172 @@ def explain_api_error(error: OpenAIError) -> str:
 def main() -> None:
     load_dotenv()
     st.set_page_config(page_title="Viswa-AI-Chatbot", page_icon="💬", layout="wide")
+    st.markdown(
+        """
+        <style>
+        [data-testid="stAppViewContainer"] {
+            background: #f5f7fb;
+        }
+        [data-testid="stHeader"] {
+            background: rgba(245, 247, 251, 0.92);
+        }
+        [data-testid="stSidebar"] {
+            background: #ffffff;
+            border-right: 1px solid #e8ebf3;
+        }
+        [data-testid="stSidebar"] > div:first-child {
+            background: #ffffff;
+        }
+        .main .block-container {
+            max-width: 960px;
+            padding: 2.75rem 2.5rem 4rem;
+        }
+        h1, h2, h3 {
+            color: #20263a;
+            letter-spacing: -0.035em;
+        }
+        .brand-lockup {
+            align-items: center;
+            display: flex;
+            gap: 0.75rem;
+            margin: 0.25rem 0 2rem;
+        }
+        .brand-mark {
+            align-items: center;
+            background: #5b63d9;
+            border-radius: 12px;
+            color: #ffffff;
+            display: flex;
+            font-size: 1.1rem;
+            font-weight: 700;
+            height: 40px;
+            justify-content: center;
+            width: 40px;
+        }
+        .brand-lockup strong, .brand-lockup span {
+            display: block;
+        }
+        .brand-lockup strong {
+            color: #20263a;
+            font-size: 1rem;
+        }
+        .brand-lockup span {
+            color: #7a8298;
+            font-size: 0.78rem;
+            margin-top: 0.1rem;
+        }
+        .page-eyebrow {
+            color: #5b63d9;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+        [data-testid="stTextArea"] textarea {
+            background: #ffffff;
+            border: 1px solid #e1e5ef;
+            border-radius: 12px;
+            color: #20263a;
+            line-height: 1.6;
+        }
+        [data-testid="stTextArea"] textarea:focus {
+            border-color: #858bea;
+            box-shadow: 0 0 0 3px rgba(91, 99, 217, 0.12);
+        }
+        [data-baseweb="select"] > div {
+            border-color: #e1e5ef;
+            border-radius: 10px;
+        }
+        div[data-testid="stForm"] {
+            background: #ffffff;
+            border: 1px solid #e8ebf3;
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(35, 45, 80, 0.05);
+            padding: 1.25rem;
+        }
+        div.stButton > button, div[data-testid="stFormSubmitButton"] button {
+            border-radius: 10px;
+            font-weight: 600;
+            min-height: 2.75rem;
+            transition: transform 120ms ease, box-shadow 120ms ease;
+        }
+        div[data-testid="stFormSubmitButton"] button {
+            background: #5b63d9;
+            border: 1px solid #5b63d9;
+            color: #ffffff;
+        }
+        div[data-testid="stFormSubmitButton"] button:hover {
+            background: #4c54c5;
+            border-color: #4c54c5;
+            box-shadow: 0 5px 14px rgba(91, 99, 217, 0.2);
+            transform: translateY(-1px);
+        }
+        div[data-testid="stChatMessage"] {
+            background: #ffffff;
+            border: 1px solid #e8ebf3;
+            border-radius: 16px;
+            margin: 0.65rem 0;
+            padding: 0.35rem 0.9rem;
+        }
+        .empty-state {
+            align-items: center;
+            background: #ffffff;
+            border: 1px solid #e8ebf3;
+            border-radius: 16px;
+            color: #20263a;
+            display: flex;
+            gap: 1rem;
+            margin: 1rem 0 1.5rem;
+            padding: 1.1rem 1.25rem;
+        }
+        .empty-state-icon {
+            align-items: center;
+            background: #f0f1ff;
+            border-radius: 12px;
+            color: #5b63d9;
+            display: flex;
+            flex: 0 0 40px;
+            font-size: 1.2rem;
+            height: 40px;
+            justify-content: center;
+        }
+        .empty-state strong {
+            display: block;
+            font-size: 0.95rem;
+        }
+        .empty-state p {
+            color: #737b91;
+            font-size: 0.85rem;
+            margin: 0.2rem 0 0;
+        }
+        @media (max-width: 640px) {
+            .main .block-container {
+                padding: 1.5rem 1rem 3rem;
+            }
+            div[data-testid="stForm"] {
+                padding: 0.85rem;
+            }
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
 
     if "chat_history" not in st.session_state:
         st.session_state.chat_history = []
 
     # Keep model and generation controls together in the left sidebar.
     with st.sidebar:
+        st.markdown(
+            """
+            <div class="brand-lockup">
+                <div class="brand-mark">V</div>
+                <div><strong>Viswa AI</strong><span>Chat workspace</span></div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
         st.header("LLM Configuration")
         temperature = st.slider(
             "Temperature",
@@ -163,8 +323,12 @@ def main() -> None:
             st.session_state.chat_history = []
             st.rerun()
 
-    st.title("Viswa-AI-Chatbot")
-    st.caption("Developed by Viswanadh")
+    st.markdown(
+        '<div class="page-eyebrow">OpenRouter chat studio</div>',
+        unsafe_allow_html=True,
+    )
+    st.title("Viswa AI Chat")
+    st.caption("Explore model behavior, one conversation at a time.")
 
     system_prompt = st.text_area(
         "System Prompt",
@@ -242,9 +406,20 @@ def main() -> None:
             except OpenAIError as error:
                 st.error(explain_api_error(error))
 
-    st.subheader("Chat History")
+    st.subheader("Conversation")
     if not st.session_state.chat_history:
-        st.info("Your questions and AI responses will appear here.")
+        st.markdown(
+            """
+            <div class="empty-state">
+                <div class="empty-state-icon">✦</div>
+                <div>
+                    <strong>Ready when you are</strong>
+                    <p>Choose a model, write a prompt, and start exploring.</p>
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
     else:
         for conversation in st.session_state.chat_history:
             with st.chat_message("user"):
